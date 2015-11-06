@@ -195,7 +195,7 @@
 
 ###Getting user data
 
-- `https://notify.yikyakapi.net/api/getAllForUser/[userID]`
+- `https://[retion].yikyakapi.net/api/getAllForUser/[userID]`
   - Purpose: retrieves the notifications for the given user.
   - Type: `GET`
   - Headers: `Cookie`
@@ -205,7 +205,7 @@
     - `error`: `{}`
     - `status`: `ok`, unknown
 
-- `https://notify.yikyakapi.net/api/getMyRecentYaks`
+- `https://[retion].yikyakapi.net/api/getMyRecentYaks`
   - Purpose: get the user's recent yaks.
   - Type: `GET`
   - Headers: `Cookie`
@@ -213,7 +213,7 @@
   - Response:
     - `messages`: an array of `Yak` objects
 
-- `https://notify.yikyakapi.net/api/getMyTops`
+- `https://[retion].yikyakapi.net/api/getMyTops`
   - Purpose: get the user's top yaks.
   - Type: `GET`
   - Headers: `Cookie`
@@ -221,7 +221,7 @@
   - Response:
     - `messages`: an array of `Yak` objects
 
-- `https://notify.yikyakapi.net/api/getMyRecentReplies`
+- `https://[retion].yikyakapi.net/api/getMyRecentReplies`
   - Purpose: get yaks the user has recently commented on.
   - Type: `GET`
   - Headers: `Cookie`
