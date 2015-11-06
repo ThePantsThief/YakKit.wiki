@@ -1,4 +1,5 @@
 ##Notes
+- I did a lot of copy-pasting here, so if something looks incorrect or doesn't work, shoot me a message and I'll look into it and correct it
 - The API interprets dates from strings in the format `2015-01-01T00:00:00.000` (as opposed to UTC epoch time or something) unless otherwise specified
 - An * indicates a `nullable` or optional value of a model object.
 - The iOS `User-Agent` is `Yik Yak/2.10.3 (iPhone; iOS 9.X.X; Scale/X.00)` where the `Scale` is either 2 or 3, and the version is your iOS version.
