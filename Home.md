@@ -32,7 +32,34 @@
 
 #**Data model**
 
-###Notifications
+###Yak
+- `canUpvote`
+- `canDownvote`
+- `canReply`
+- `comments`: comment count
+- `deliveryID`
+- `gmt`: a timestamp, ie `1446841886.6224`
+- *`handle`: usually `null`
+- `hidePin`: usually `1`
+- `latitude`
+- `longitude`
+- `liked`: how you voted on the yak (`-1`, `0`, `1`)
+- `location`: `{}` attow
+- `locationDisplayStyle`: usually `0`
+- `locationName`: ie `Houston`
+- `message`: the yak's title
+- `messageID`
+- `numberOfLikes`: the yak's total score
+- `score`: the yak's score, as a floating point number
+- `posterID`: a short alphanumeric string
+- `readOnly`
+- `reyaked`
+- *`thumbnailUrl`: the media's thumbnail URL
+- `time`: probably the creation date, as a string
+- `type`: `0` (no media), `6` (has media)
+- *`url`: the media URL
+
+###Notification
 - `__v`: undocumented, usually `0`
 - `_id`: a hex string identifying the notification
 - `body`: a string summarizing the notification, ie `"Someone replied to your Yak: \"This is my yak\" with \"Some reply\""
@@ -72,6 +99,7 @@
     - `data`: an array of `Notification` objects
     - `error`: `{}`
     - `status`: `ok`, unknown
+
 - `https://content.yikyakapi.net/api/refreshers/locate`
   - Type: `GET`
   - Headers: `Cookie`
@@ -79,6 +107,7 @@
   - Response: `{}`
 
 - `https://content.yikyakapi.net/api/configurations/locate`
+  - Note: returns `304` if nothing is new
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters: (all self explanatory)
@@ -107,24 +136,47 @@
         - `title`
       - `threatChecks`: an array of `ThreatCheck` objects
       - `verification`
-        - `voiceVerificationLevel: `1` attow
+        - `voiceVerificationLevel`: `1` attow
         - `whitelistedCountriesForVoice`: an array of dictionaries with the keys `country_code` and `country_name`
       - `voting`
         - `enableVoteChanging`: t/f
-        - `yakarmaIncreaseValue: `1` attow
+        - `yakarmaIncreaseValue`: `1` attow
       - `webAuthentication`
-        - `endpointUrl: `https://beta.yikyak.com` attow
+        - `endpointUrl`: `https://beta.yikyak.com` attow
         - `minimumThreshold: `5000` attow
       - `yikYakRepApplicationConfiguration`
-        - `applicationUrl: `http://goo.gl/forms/jgjkAodnqy` attow
+        - `applicationUrl`: `http://goo.gl/forms/jgjkAodnqy` attow
         - `entryText`: `Apply to Be a Yik Yak Campus Rep` attow
         - `yakarmaThreshold` `30000` attow
     - `hash`: a hash string
 
 
-- `https://notify.yikyakapi.net/api/
+- `https://[region].yikyakapi.net/api/logEvent`
+  - Type: `POST`
+  - Headers: `Cookie`
+  - Parameters: `eventType`, `userID`
+  - Response: `1` or `0`
 
-
+- `https://[region].yikyakapi.net/api/hot`
+  - Type: `POST`
+  - Headers: `Cookie`
+  - Parameters:
+    - `userID`
+    - `lat`
+    - `long`
+    - `userLat`
+    - `userLong`
+    - `version`
+    - `horizontalAccuracy`
+    - `verticalAccuracy`
+    - `altitude`
+    - `floorLevel`
+    - `speed`
+    - `course`
+    - `salt`
+    - `hash`
+  - Response:
+    - `messages`: an array of `Yak` objects, sorted by "hot"
 
 
 
