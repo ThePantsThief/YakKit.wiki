@@ -3,7 +3,7 @@
 - An * indicates a `nullable` or optional value of a model object.
 - The iOS `User-Agent` is `Yik Yak/2.10.3 (iPhone; iOS 9.X.X; Scale/X.00)` where the `Scale` is either 2 or 3, and the version is your iOS version.
 - attow stands for "at the time of writing"
-- I will refer to the following request parameters as "`general parameters`"
+- I will refer to the following request parameters as "`general parameters`" since they're used so often
     - `userID`
     - `lat`
     - `long`
