@@ -26,9 +26,18 @@
 - Endpoints
 - Common parameters
 - Data Model
-  - Notifications
-  - Posts
-  - Comments
+  - Yak
+  - Comment
+  - Notification
+  - PeekLocation
+- Endpoints
+  - Getting yak feeds
+  - Getting comments
+  - Getting user data
+  - Posting
+  - Commenting
+  - Voting
+  - Misc
 
 ---
 
