@@ -2,6 +2,7 @@
 - The API interprets dates from strings in the format `2015-01-01T00:00:00.000` (as opposed to UTC epoch time or something) unless otherwise specified
 - An * indicates a `nullable` or optional value of a model object.
 - The iOS `User-Agent` is `Yik Yak/2.10.3 (iPhone; iOS 9.X.X; Scale/X.00)` where the `Scale is either 2 or 3, and the version is your iOS version.
+- attow stands for "at the time of writing"
 
 #**Table of Contents**
 
@@ -89,26 +90,39 @@
       - `basecamp`
         - `tutorialUrl`
       - `drafts`
-        - `enabled`: `true`/`false`
+        - `enabled`: t/f
       - `endpointUrl`: ie `https://us-central-api.yikyakapi.net/api`, not necessarily the endpoint used
       - `googleAnalytics`: not worth documenting imo
       - `rating`
+        - `ratingRetryInterval`
+        - `ratingThreshold`
+        - `shouldPromptForRating`: t/f
       - `ratingThreshold`
+        - `ratingRetryInterval`
+        - `ratingThreshold`
       - `shareThreshold`
+        - `famousThreshold`: `20` attow
+        - `message`
+        - `shareThreshold`: `3` attow
+        - `title`
       - `threatChecks`: an array of `ThreatCheck` objects
       - `verification`
+        - `voiceVerificationLevel: `1` attow
+        - `whitelistedCountriesForVoice`: an array of dictionaries with the keys `country_code` and `country_name`
       - `voting`
-        - `
+        - `enableVoteChanging`: t/f
+        - `yakarmaIncreaseValue: `1` attow
       - `webAuthentication`
-        - `
-        - `
+        - `endpointUrl: `https://beta.yikyak.com` attow
+        - `minimumThreshold: `5000` attow
       - `yikYakRepApplicationConfiguration`
-        - `
-        - `
-        - `
+        - `applicationUrl: `http://goo.gl/forms/jgjkAodnqy` attow
+        - `entryText`: `Apply to Be a Yik Yak Campus Rep` attow
+        - `yakarmaThreshold` `30000` attow
     - `hash`: a hash string
-- `https://notify.yikyakapi.net/api/
 
+
+- `https://notify.yikyakapi.net/api/
 
 
 
