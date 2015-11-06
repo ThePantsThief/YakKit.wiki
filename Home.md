@@ -1,4 +1,4 @@
-#**Notes**
+##Notes
 - The API interprets dates from strings in the format `2015-01-01T00:00:00.000` (as opposed to UTC epoch time or something) unless otherwise specified
 - An * indicates a `nullable` or optional value of a model object.
 - The iOS `User-Agent` is `Yik Yak/2.10.3 (iPhone; iOS 9.X.X; Scale/X.00)` where the `Scale` is either 2 or 3, and the version is your iOS version.
@@ -106,6 +106,21 @@
 - `thingType`: `comment` or `yak`, which is for posts
 - `updated`: self explanatory
 - `userID`: unsure if this is your own I'd or not, because they're all the same. Might be the ID of OP
+
+###PeekLocation
+- `canReply`
+- `canReport`
+- `canSubmit`
+- `canVote`
+- `delta`
+- `inactive`
+- `isFictional`
+- `isLocal`
+- `latitude`
+- `longitude`
+- `location`: also the title of the Peek cell
+- `peedID`: a numeric string
+- `photosEnabled`: whether the feed allows submitting media
 
 #**Endpoints**
 
