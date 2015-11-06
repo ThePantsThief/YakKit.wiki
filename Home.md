@@ -52,20 +52,67 @@
 
 #**Endpoints**
 
-- `https://notify.yikyakapi.net/api/getAllForUser/[userID]
+- `https://notify.yikyakapi.net/api/getAllForUser/[userID]`
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters:
     - `userID`: yep, part of the endpoint AND a parameter…
     - `userLat`
     - `userLong`
-    - `
-    - `
-    - `
-    - `
-    - `
+    - `horizontalAccuracy`
+    - `verticalAccuracy`
+    - `altitude`
+    - `floorLevel`
+    - `speed`
+    - `course`
+    - `salt`
+    - `hash`
+  - Response:
+    - `data`: an array of `Notification` objects
+    - `error`: `{}`
+    - `status`: `ok`, unknown
+- `https://content.yikyakapi.net/api/refreshers/locate`
+  - Type: `GET`
+  - Headers: `Cookie`
+  - Parameters: none
+  - Response: `{}`
+
+- `https://content.yikyakapi.net/api/configurations/locate`
+  - Type: `GET`
+  - Headers: `Cookie`
+  - Parameters: (all self explanatory)
+    - `lat`
+    - `lng`
+    - `yakkerID`
+  - Response:
+    - `configuration`
+      - `basecamp`
+        - `tutorialUrl`
+      - `drafts`
+        - `enabled`: `true`/`false`
+      - `endpointUrl`: ie `https://us-central-api.yikyakapi.net/api`, not necessarily the endpoint used
+      - `googleAnalytics`: not worth documenting imo
+      - `rating`
+      - `ratingThreshold`
+      - `shareThreshold`
+      - `threatChecks`: an array of `ThreatCheck` objects
+      - `verification`
+      - `voting`
+        - `
+      - `webAuthentication`
+        - `
+        - `
+      - `yikYakRepApplicationConfiguration`
+        - `
+        - `
+        - `
+    - `hash`: a hash string
 - `https://notify.yikyakapi.net/api/
 
-- `https://notify.yikyakapi.net/api/
 
-- `https://notify.yikyakapi.net/api/
+
+
+
+
+
+
