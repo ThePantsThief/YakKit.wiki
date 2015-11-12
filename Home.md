@@ -67,6 +67,8 @@
 - `gmt`: a timestamp, ie `1446841886.6224`
 - *`handle`: usually `null`
 - `hidePin`: usually `1`
+- *`imageHeight`: an int
+- *`imageWidth`: an int
 - `latitude`
 - `longitude`
 - `liked`: how you voted on the yak (`-1`, `0`, `1`)
