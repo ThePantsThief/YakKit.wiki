@@ -123,7 +123,7 @@
 - `canReport`
 - `canSubmit`
 - `canVote`
-- `delta`
+- `delta`: a floating point number
 - `inactive`
 - `isFictional`
 - `isLocal`
@@ -132,6 +132,11 @@
 - `location`: also the title of the Peek cell
 - `peedID`: a numeric string
 - `photosEnabled`: whether the feed allows submitting media
+
+###ThreatCheck
+- `allowContinue`: `1` or `0`
+- `message`
+- `expression`: an array of regular expression strings
 
 #**Endpoints**
 
