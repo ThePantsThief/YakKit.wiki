@@ -331,7 +331,7 @@
   - Purpose: unknown
   - Type: `GET`
   - Headers: `Cookie`
-  - Parameters: none
+  - Parameters: `latitude`, `longitude` 
   - Response: `{}`
 
 - `https://notify.yikyakapi.net/api/updateBatch`
