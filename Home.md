@@ -24,7 +24,7 @@
 #**Table of Contents**
 
 - [Base URLs](https://github.com/ThePantsThief/YakKit/wiki#base-urls)
-- [Common parameters](https://github.com/ThePantsThief/YakKit/wiki#common-parameters))
+- [Common parameters](https://github.com/ThePantsThief/YakKit/wiki#common-parameters)
 - [Data Model](https://github.com/ThePantsThief/YakKit/wiki#data-model)
   - [Yak](https://github.com/ThePantsThief/YakKit/wiki#yak)
   - [Comment](https://github.com/ThePantsThief/YakKit/wiki#comment)
