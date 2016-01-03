@@ -23,22 +23,22 @@
 
 #**Table of Contents**
 
-- Base URLs
-- Endpoints
-- Common parameters
-- Data Model
-  - Yak
-  - Comment
-  - Notification
-  - PeekLocation
-- Endpoints
-  - Getting yak feeds
-  - Getting comments
-  - Getting user data
-  - Posting
-  - Commenting
-  - Voting
-  - Misc
+- [Base URLs](https://github.com/ThePantsThief/YakKit/wiki#base-urls)
+- [Common parameters](https://github.com/ThePantsThief/YakKit/wiki#common-parameters))
+- [Data Model](https://github.com/ThePantsThief/YakKit/wiki#data-model)
+  - [Yak](https://github.com/ThePantsThief/YakKit/wiki#yak)
+  - [Comment](https://github.com/ThePantsThief/YakKit/wiki#comment)
+  - [Notification](https://github.com/ThePantsThief/YakKit/wiki#notification)
+  - [PeekLocation](https://github.com/ThePantsThief/YakKit/wiki#peeklocation)
+  - [ThreatCheck](https://github.com/ThePantsThief/YakKit/wiki#threatcheck)
+- [Endpoints](https://github.com/ThePantsThief/YakKit/wiki#endpoints)
+  - [Getting yak feeds](https://github.com/ThePantsThief/YakKit/wiki#getting-yak-feeds)
+  - [Getting comments](https://github.com/ThePantsThief/YakKit/wiki#getting-comments)
+  - [Getting user data](https://github.com/ThePantsThief/YakKit/wiki#getting-user-data)
+  - [Posting](https://github.com/ThePantsThief/YakKit/wiki#posting)
+  - [Commenting](https://github.com/ThePantsThief/YakKit/wiki#commenting)
+  - [Voting](https://github.com/ThePantsThief/YakKit/wiki#voting)
+  - [Misc](https://github.com/ThePantsThief/YakKit/wiki#misc)
 
 ---
 
