@@ -97,26 +97,28 @@
 - `liked`: how you voted on the comment (`-1`, `0`, `1`)
 - `messageID`: the parent yak's `messageID`
 - `numberOfLikes`: the comment's total score
-- `posterID`
-- `textStyle`: `"OP"`
+- `posterID`: short alpha-numeric string
+- *`textStyle`: `"OP"`
 - `time`: the comment's created date as a string
 
 ###Notification
+**`bold`** = missing for `info` type
+
 - `__v`: undocumented, usually `0`
 - `_id`: a hex string identifying the notification
-- `body`: a string summarizing the notification, ie `"Someone replied to your Yak: \"This is my yak\" with \"Some reply\""
-- `content`: ie `"\"This is my yak\" with \"Some reply\""
+- **`body`**: a string summarizing the notification, usually `subject: + content`
+- `content`: ie *"Some reply" to your yak "This is my yak"*
 - `count`: undocumented, usually `0`
 - `created`: self explanatory
-- `hash_key`
-- `key`
+- **`hash_key`**: `userID:thingID:SomeoneElseRepliedToTheYak` for reply, `thingID:userID:vote:reply` for vote
+- **`key`**: `userID_thingID_comment` for reply, `thingID_vote` for vote
 - `priority`: `normal`, other values unknown
-- `reason`: `comment` or `vote`
-- *`replyId`: `null` or an identifier
+- **`reason`**: `comment` or `vote`
+- ***`replyId`**: `null` or an identifier
 - `status`: `read` or `unread`
-- `subject`: `Someone replied to your yak` or `X people have voted on your yak`
+- `subject`: *Someone replied to your yak* or *X people have voted on your yak/reply* or *New Herd*
 - `thingID`
-- `thingType`: `comment` or `yak`, which is for posts
+- `thingType`: `comment` or `yak` or `info`
 - `updated`: self explanatory
 - `userID`: unsure if this is your own I'd or not, because they're all the same. Might be the ID of OP
 
@@ -136,9 +138,11 @@
 - `photosEnabled`: whether the feed allows submitting media
 
 ###ThreatCheck
-- `allowContinue`: `1` or `0`
+- `allowContinue`: true/false
 - `message`
-- `expression`: an array of regular expression strings
+- `expressions`: an array of regular expression strings
+
+---
 
 #**Endpoints**
 
@@ -150,18 +154,19 @@
   - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
-    - `bcEligible`
-    - `bcEnabled`
-    - `bcLat`
-    - `bcLong`
-    - `bcName`: ie `"Current Location"`
-    - `featuredLocations`: an array of `PeekLocation` objects
-    - `forceVerification`
-    - `isVerified`
-    - `messages`: an array of `Yak` objects
-    - `otherLocations`: `[]` attow
-    - `photosEnabled`: `1` or `0`
-    - `yakarma`
+     - `bcEligible`: `1` or `0`
+     - `bcEnabled`: `1` or `0`
+     - `bcLat`
+     - `bcLong`
+     - `bcName`: ie `"Current Location"`
+     - `canDM`: `1` or `0`
+     - `featuredLocations`: an array of `PeekLocation` objects
+     - `forceVerification`: `1` or `0`
+     - `isVerified`: `1` or `0`
+     - `messages`: an array of `Yak` objects
+     - `otherLocations`: `[]` attow
+     - `photosEnabled`: `1` or `0`
+     - `yakarma`
 
 - `https://[region].yikyakapi.net/api/hot`
   - Purpose: fetches the yak feed.
@@ -169,17 +174,18 @@
   - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
-    - `messages`: an array of `Yak` objects, sorted by "hot"
+     - `messages`: an array of `Yak` objects, sorted by "hot"
+     - `canDM`: `1` or `0`
 
 - `https://[region].yikyakapi.net/api/getPeekMessages`
   - Purpose: fetches the feed for a peeked area.
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters:
-    - `peekID`
-    - general parameters
+     - `peekID`
+     - general parameters
   - Response:
-    - `messages`: an array of `Yak` objects
+     - `messages`: an array of `Yak` objects
 
 - `https://[region].yikyakapi.net/api/getAreaTops`
   - Purpose: fetches the top yaks in the given area.
@@ -187,7 +193,7 @@
   - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
-    - `messages`: an array of `Yak` objects
+     - `messages`: an array of `Yak` objects
 
 ###Getting comments
 
@@ -196,46 +202,68 @@
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters:
-    - `messageID`
-    - general parameters
+     - `messageID`
+     - general parameters
   - Response:
-    - `comments`: an array of `Comment` objects
+     - `comments`: an array of `Comment` objects
+     - `canDM`: `1` or `0`
 
 ###Getting user data
 
-- `https://[retion].yikyakapi.net/api/getAllForUser/[userID]`
-  - Purpose: retrieves the notifications for the given user.
-  - Type: `GET`
-  - Headers: `Cookie`
-  - Parameters: general parameters
-  - Response:
-    - `data`: an array of `Notification` objects
-    - `error`: `{}`
-    - `status`: `ok`, unknown
-
-- `https://[retion].yikyakapi.net/api/getMyRecentYaks`
-  - Purpose: get the user's recent yaks.
-  - Type: `GET`
-  - Headers: `Cookie`
-  - Parameters: general parameters
-  - Response:
-    - `messages`: an array of `Yak` objects
-
-- `https://[retion].yikyakapi.net/api/getMyTops`
-  - Purpose: get the user's top yaks.
-  - Type: `GET`
-  - Headers: `Cookie`
-  - Parameters: general parameters
-  - Response:
-    - `messages`: an array of `Yak` objects
-
-- `https://[retion].yikyakapi.net/api/getMyRecentReplies`
+- `https://[region].yikyakapi.net/api/v1/user/[userID]`
   - Purpose: get yaks the user has recently commented on.
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
-    - `messages`: an array of `Yak` objects
+     - `user`
+         - `yakarma`
+         - `isVerified`: true/false
+         - `created`: unix ts
+         - `basecamp`
+             - `lat`
+             - `lng`
+             - `eligible`: true/false
+             - `name`: *Current Location* attow
+             - `enabled`: true/false
+         - `nickname`
+         - `id`: UUID representing you
+         - `forceVerification`: true/false
+
+
+- `https://notify.yikyakapi.net/api/getAllForUser/[userID]`
+  - Purpose: retrieves the notifications for the given user.
+  - Type: `GET`
+  - Headers: `Cookie`
+  - Parameters: general parameters
+  - Response:
+     - `data`: an array of `Notification` objects
+     - `error`: `{}`
+     - `status`: `ok`, unknown
+
+- `https://[region].yikyakapi.net/api/getMyRecentYaks`
+  - Purpose: get the user's recent yaks.
+  - Type: `GET`
+  - Headers: `Cookie`
+  - Parameters: general parameters
+  - Response:
+     - `messages`: an array of `Yak` objects
+
+- `https://[region].yikyakapi.net/api/getMyTops`
+  - Purpose: get the user's top yaks.
+  - Type: `GET`
+  - Headers: `Cookie`
+  - Parameters: general parameters
+  - Response:
+     - `messages`: an array of `Yak` objects
+
+- `https://[region].yikyakapi.net/api/getMyRecentReplies`
+  - Purpose: get yaks the user has recently commented on.
+  - Type: `GET`
+  - Headers: `Cookie`
+  - Parameters: general parameters
+  - Response:
+     - `messages`: an array of `Yak` objects
 
 
 
@@ -247,11 +275,12 @@
   - Headers: `Cookie`
   - Parameters:
     - general parameters
-  - URLEncoded parameters:
+  - URL Encoded parameters:
     - `hidePin`: `1` or `0`, `1` attow
     - `lat`
     - `long`
     - `message`: the yak's title
+    - `useNickname`: `1` or `0`
     - `userID`
   - Response: `1` or `0`
 
@@ -264,6 +293,15 @@
     - general parameters
   - Response: ?
 
+- `https://signedup.yikyakapi.net/upload`
+  - Purpose: gets the URL to upload a photo.
+  - Notes: to upload a photo, **PUT** the uncompressed image data to the returned URL.
+  - Type: `GET`
+  - Headers: `Cookie`
+  - Parameters:
+      - `s3_object_name`: probably just a random UUID
+  - Response: the desired URL itself, raw text
+
 ###Commenting
 
 - `https://[region].yikyakapi.net/api/postComment`
@@ -271,11 +309,13 @@
   - Type: `POST`
   - Headers: `Cookie`
   - Parameters:
-    - general parameters
-  - URLEncoded parameters:
-    - `comment`: the body of the comment to post
-    - `messageID`: the `messageID` of the yak to comment on
-    - `userID`
+     - general parameters
+  - URL Encoded parameters:
+     - `comment`: the body of the comment to post
+     - `herdID`: `0` attow
+     - `messageID`: the `messageID` of the yak to comment on
+     - `useNickname`: `1` or `0`
+     - `userID`
   - Response: `1` or `0`
 
 - `https://[region].yikyakapi.net/api/deleteComment`
@@ -283,8 +323,8 @@
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters:
-    - `commentID`
-    - general parameters
+     - `commentID`
+     - general parameters
   - Response: ?
 
 ###Voting
@@ -294,8 +334,8 @@
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters:
-    - `messageID`
-    - general parameters
+     - `messageID`
+     - general parameters
   - Response: ?
 
 - `https://[region].yikyakapi.net/api/downvoteMessage`
@@ -303,8 +343,8 @@
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters:
-    - `messageID`
-    - general parameters
+     - `messageID`
+     - general parameters
   - Response: ?
 
 - `https://[region].yikyakapi.net/api/likeComment`
@@ -312,8 +352,8 @@
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters:
-    - `commentID`
-    - general parameters
+     - `commentID`
+     - general parameters
   - Response: ?
   
 - `https://[region].yikyakapi.net/api/downvoteComment`
@@ -321,11 +361,20 @@
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters:
-    - `commentID`
-    - general parameters
+     - `commentID`
+     - general parameters
   - Response: ?
 
 ###Misc
+
+- `https://www.yikyak.com/api/auth/initPairing`
+  - Purpose: get a code to authenticate for yik yak web.
+  - Type: `POST`
+  - Headers: `Cookie`
+  - Parameters: general parameters
+  - Response:
+      - `pin`: the code
+      - `ttl`: 60 attow, certainly the lifetime of the code in seconds
 
 - `https://[region].yikyakapi.net/api/logEvent`
   - Purpose: probably used internally to log events like "application opened" etc.
@@ -346,14 +395,27 @@
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters: general parameters
-  - URLEncoded parameters:
-    - `notificationIDs[]`
-    - `status`: ie `unread`
-    - `userID`
+  - URL Encoded parameters:
+     - `notificationIDs[]`
+     - `status`: ie `unread`
+     - `userID`
   - Response:
-    - `data`: not present attow but I'm betting it's here. ~~an array of `Notification` objects~~
-    - `error`: `{}`
-    - `status`: `ok`, unknown
+     - `data`: not present attow but I'm betting it's here. ~~an array of `Notification` objects~~
+     - `error`: `{}`
+     - `status`: `ok`, unknown
+
+- `https://[region].yikyakapi.net/api/contactUs`
+  - Purpose: used to send feedback or ask for help
+  - Type: `POST`
+  - Headers: `Cookie`
+    - Parameters: general parameters
+  - URL Encoded parameters:
+     - `category`: the category chosen from the app.
+     - `email`: the input email address
+     - `logs`: a UUID, not sure what of
+     - `message`: the message body
+     - `userID`
+  - Response: 200
 
 - `https://content.yikyakapi.net/api/configurations/locate`
   - Purpose: retrieves configuration settings for the app.
@@ -361,41 +423,58 @@
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters: (all self explanatory)
-    - `lat`
-    - `lng`
-    - `yakkerID`
+     - `lat`
+     - `lng`
+     - `yakkerID`
   - Response:
-    - `configuration`
-      - `basecamp`
-        - `tutorialUrl`
-      - `drafts`
-        - `enabled`: t/f
-      - `endpointUrl`: ie `https://us-central-api.yikyakapi.net/api`, appears to be used for voting but not for fetching the feed
-      - `googleAnalytics`: not worth documenting imo
-      - `rating`
-        - `ratingRetryInterval`
+     - `configuration`
+        - `basecamp`
+            - `tutorialUrl`
+        - `defaultTab`: `0` attow
+        - `directMessaging`
+            - `isEnabled`: true/false
+            - `featureHightlightDisplaySessionThreshold`: `0` attow
+            - `replaceShareWithMessageInFeed`: true/false
+        - `drafts`
+            - `enabled`: true/false
+        - `endpointUrl`: ie `https://us-central-api.yikyakapi.net/api`, appears to be used for voting but not for fetching the feed
+        - `googleAnalytics`: not worth documenting imo
+        - `identity`: mostly true/false stuff
+            - `isEnabled`
+            - `shouldDefaultHandleUsage`
+            - `isIdentityCreationRequired`
+            - `featureHighlightDisplaySessionThreshold`: `0` attow
+        - `pinging`
+            - `getStatusMaxRetryCount`: `10` attow
+            - `maxNumberOfRecents`: `6` attow
+            - `getStatusPollingInterval`: `1` attow
+            - `enabled`: true/false
+        - `rating`
+            - `ratingRetryInterval`
+            - `ratingThreshold`
+            - `shouldPromptForRating`: true/false
         - `ratingThreshold`
-        - `shouldPromptForRating`: t/f
-      - `ratingThreshold`
-        - `ratingRetryInterval`
-        - `ratingThreshold`
-      - `shareThreshold`
-        - `famousThreshold`: `20` attow
-        - `message`
-        - `shareThreshold`: `3` attow
-        - `title`
-      - `threatChecks`: an array of `ThreatCheck` objects
-      - `verification`
-        - `voiceVerificationLevel`: `1` attow
-        - `whitelistedCountriesForVoice`: an array of dictionaries with the keys `country_code` and `country_name`
-      - `voting`
-        - `enableVoteChanging`: t/f
-        - `yakarmaIncreaseValue`: `1` attow
-      - `webAuthentication`
-        - `endpointUrl`: `https://beta.yikyak.com` attow
-        - `minimumThreshold: `5000` attow
-      - `yikYakRepApplicationConfiguration`
-        - `applicationUrl`: `http://goo.gl/forms/jgjkAodnqy` attow
-        - `entryText`: `Apply to Be a Yik Yak Campus Rep` attow
-        - `yakarmaThreshold` `30000` attow
-    - `hash`: a hash string
+            - `ratingRetryInterval`
+            - `ratingThreshold`
+        - `shareThreshold`
+            - `famousThreshold`: `20` attow
+            - `message`
+            - `shareThreshold`: `3` attow
+            - `title`
+        - `threatChecks`: an array of `ThreatCheck` objects
+        - `verification`
+            - `voiceVerificationLevel`: `1` attow
+            - `whitelistedCountriesForVoice`: an array of dictionaries with the keys `country_code` and `country_name`
+        - `voting`
+            - `enableVoteChanging`: true/false
+            - `yakarmaIncreaseValue`: `1` attow
+        - `webAuthentication`
+            - `endpointUrl`: `https://www.yikyak.com` attow
+            - `minimumThreshold`: `1` attow
+        - `webClient`
+            - `yakMadnessEnabled`: true/false, false attow
+        - `yikYakRepApplicationConfiguration`
+            - `applicationUrl`: `http://goo.gl/forms/jgjkAodnqy` attow
+            - `entryText`: `Apply to Be a Yik Yak Campus Rep` attow
+            - `yakarmaThreshold` `30000` attow
+        - `hash`: a hash string
