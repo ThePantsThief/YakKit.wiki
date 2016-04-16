@@ -112,6 +112,7 @@
 - `created`: self explanatory
 - **`hash_key`**: `userID:thingID:SomeoneElseRepliedToTheYak` for reply, `thingID:userID:vote:reply` for vote
 - **`key`**: `userID_thingID_comment` for reply, `thingID_vote` for vote
+- *`navigationUrl`: ie `yikyak://peek/numbers`
 - `priority`: `normal`, other values unknown
 - **`reason`**: `comment` or `vote`
 - ***`replyId`**: `null` or an identifier
