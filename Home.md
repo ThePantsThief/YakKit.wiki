@@ -2,7 +2,7 @@
 - I did a lot of copy-pasting here, so if something looks incorrect or doesn't work, shoot me a message and I'll look into it and correct it
 - The API interprets dates from strings in the format `2015-01-01T00:00:00.000Z` for notifications, and `2015-01-01 00:00:00` for everything else (as opposed to UTC epoch time or something) unless otherwise specified
 - An * indicates a `nullable` or optional value of a model object.
-- The iOS `User-Agent` is `Yik Yak/2.10.3 (iPhone; iOS 9.X.X; Scale/X.00)` where the `Scale` is either 2 or 3, and the version is your iOS version.
+- The iOS `User-Agent` is `Yik Yak/3.3.1 (iPhone; iOS 9.X.X; Scale/X.00)` where the `Scale` is either 2 or 3, and the version is your iOS version.
 - attow stands for "at the time of writing"
 - Every request takes the `User-Agent` and `Cookie` HTTP headers.
 - I will refer to the following request parameters as "`general parameters`" since they're used so often
@@ -102,20 +102,19 @@
 - `time`: the comment's created date as a string
 
 ###Notification
-**`bold`** = missing for `info` type
 
 - `__v`: undocumented, usually `0`
 - `_id`: a hex string identifying the notification
-- **`body`**: a string summarizing the notification, usually `subject: + content`
+- *`body`: a string summarizing the notification, usually `subject: + content`
 - `content`: ie *"Some reply" to your yak "This is my yak"*
 - `count`: undocumented, usually `0`
 - `created`: self explanatory
-- **`hash_key`**: `userID:thingID:SomeoneElseRepliedToTheYak` for reply, `thingID:userID:vote:reply` for vote
-- **`key`**: `userID_thingID_comment` for reply, `thingID_vote` for vote
-- *`navigationUrl`: ie `yikyak://peek/numbers`
+- *`hash_key`: `userID:thingID:SomeoneElseRepliedToTheYak` for reply, `thingID:userID:vote:reply` for vote, `thingID_handleRemoved` for `handleRemoved` reason
+- *`key`: `userID_thingID_comment` for reply, `thingID_vote` for vote, `thingID_handle_reset_` for `handleRemoved` reason
+- *`navigationUrl`: ie `yikyak://peek/numbers` or `yikyak://handle/create`
 - `priority`: `normal`, other values unknown
-- **`reason`**: `comment` or `vote`
-- ***`replyId`**: `null` or an identifier
+- *`reason`: `comment` or `vote` or `handleRemoved`
+- *`replyId`: `null` or an identifier
 - `status`: `read` or `unread`
 - `subject`: *Someone replied to your yak* or *X people have voted on your yak/reply* or *New Herd*
 - `thingID`
@@ -231,6 +230,26 @@
          - `id`: UUID representing you
          - `forceVerification`: true/false
 
+- `https://[region].yikyakapi.net/api/v1/user/[userID]/nicknamepolicy`
+  - Purpose: get yaks the user has recently commented on.
+  - Type: `GET`
+  - Headers: `Cookie`
+  - Parameters: general parameters
+  - Response:
+     - `policy`
+         - `minDigits`: `0` attow
+         - `minAlpha`: `0` attow
+         - `minLength`: `3` attow
+         - `maxOther`: `0` attow
+         - `maxLength`: `20` attow
+
+- `https://[region].yikyakapi.net/api/v1/user/[userID]/nickname/[handle]`
+  - Purpose: checks whether a handle is available.
+  - Type: `GET`
+  - Headers: `Cookie`
+  - Parameters: general parameters
+  - Response:
+     - `code`: `0` if available, `2` if not available
 
 - `https://notify.yikyakapi.net/api/getAllForUser/[userID]`
   - Purpose: retrieves the notifications for the given user.
@@ -240,7 +259,7 @@
   - Response:
      - `data`: an array of `Notification` objects
      - `error`: `{}`
-     - `status`: `ok`, unknown
+     - `status`: `ok`
 
 - `https://[region].yikyakapi.net/api/getMyRecentYaks`
   - Purpose: get the user's recent yaks.
@@ -392,18 +411,33 @@
   - Response: `{}`
 
 - `https://notify.yikyakapi.net/api/updateBatch`
-  - Purpose: unknown
-  - Type: `GET`
+  - Purpose: unknown, possibly to batch mark notifications as read
+  - Type: `POST`
   - Headers: `Cookie`
   - Parameters: general parameters
   - URL Encoded parameters:
      - `notificationIDs[]`
-     - `status`: ie `unread`
+     - `status`: `read` or `unread`
      - `userID`
   - Response:
      - `data`: not present attow but I'm betting it's here. ~~an array of `Notification` objects~~
      - `error`: `{}`
-     - `status`: `ok`, unknown
+     - `status`: `ok`
+
+- `https://notify.yikyakapi.net/api/updateStatus`
+  - Purpose: mark a notification as read or unread.
+  - Type: `POST`
+  - Headers: `Cookie`
+  - Parameters: general parameters
+  - URL Encoded parameters:
+     - `notificationID`
+     - `parentID`: same as userID? unknown
+     - `status`: `read` or `unread`
+     - `userID`
+  - Response:
+     - `data`: `4` attow
+     - `error`: `{}`
+     - `status`: `ok`
 
 - `https://[region].yikyakapi.net/api/contactUs`
   - Purpose: used to send feedback or ask for help
