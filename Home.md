@@ -210,7 +210,7 @@
 
 ###Getting user data
 
-- `https://[region].yikyakapi.net/api/v1/user/[userID]`
+- `https://[region].yikyakapi.net/v1/user/[userID]`
   - Purpose: get yaks the user has recently commented on.
   - Type: `GET`
   - Headers: `Cookie`
@@ -230,7 +230,7 @@
          - `id`: UUID representing you
          - `forceVerification`: true/false
 
-- `https://[region].yikyakapi.net/api/v1/user/[userID]/nicknamepolicy`
+- `https://[region].yikyakapi.net/v1/user/[userID]/nicknamepolicy`
   - Purpose: get yaks the user has recently commented on.
   - Type: `GET`
   - Headers: `Cookie`
@@ -243,7 +243,7 @@
          - `maxOther`: `0` attow
          - `maxLength`: `20` attow
 
-- `https://[region].yikyakapi.net/api/v1/user/[userID]/nickname/[handle]`
+- `https://[region].yikyakapi.net/v1/user/[userID]/nickname/[handle]`
   - Purpose: checks whether a handle is available.
   - Type: `GET`
   - Headers: `Cookie`
@@ -403,7 +403,7 @@
   - Parameters: `eventType`, `userID`
   - Response: `1` or `0`
 
-- `https://content.yikyakapi.net/api/refreshers/locate`
+- `https://content.yikyakapi.net/refreshers/locate`
   - Purpose: unknown
   - Type: `GET`
   - Headers: `Cookie`
@@ -452,7 +452,7 @@
      - `userID`
   - Response: 200
 
-- `https://content.yikyakapi.net/api/configurations/locate`
+- `https://content.yikyakapi.net/configurations/locate`
   - Purpose: retrieves configuration settings for the app.
   - Note: returns `304` if nothing is new
   - Type: `GET`
