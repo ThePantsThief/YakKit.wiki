@@ -210,6 +210,20 @@
      - `comments`: an array of `Comment` objects
      - `canDM`: `1` or `0`
 
+### Getting information about a yak
+
+- `https://[region].yikyakapi.net/api/getMessage`
+  - Purpose: gets information about a yak given its identifier, useful for viewing the yak of a notification.
+  - Type: `GET`
+  - Headers: `Cookie`
+  - Parameters:
+      - general parameters
+      - `messageID`
+      - `notificationType`: `vote` or `comment`
+  - Response:
+     - `messages`: an array of a single yak object.
+     - `canDM`
+
 ###Getting user data
 
 - `https://[region].yikyakapi.net/v1/user/[userID]`
