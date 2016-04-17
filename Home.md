@@ -401,7 +401,7 @@
 
 ###Registration
 
-- `https://[region].yikyakapi.net/api/downvoteComment`
+- `https://[region].yikyakapi.net/api/registerUser`
   - Purpose:
   - Type: `GET`
   - Parameters:
@@ -418,7 +418,7 @@
      - `prefix`: the country code
      - `type`: `sms` attow
   - Response:
-      - `token`: a token, not sure what for
+      - `token`: a token for use in `/api/verify`
 
 - `https://[region].yikyakapi.net/api/verify`
   - Purpose: conclude new user verification
