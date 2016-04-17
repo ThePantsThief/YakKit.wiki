@@ -368,7 +368,6 @@
 - `https://[region].yikyakapi.net/api/likeMessage`
   - Purpose: upvotes or clears the upvote of a yak.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters:
      - `messageID`
      - general parameters
@@ -377,7 +376,6 @@
 - `https://[region].yikyakapi.net/api/downvoteMessage`
   - Purpose: downvotes or clears the downvote of a yak.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters:
      - `messageID`
      - general parameters
@@ -386,7 +384,6 @@
 - `https://[region].yikyakapi.net/api/likeComment`
   - Purpose: upvotes or clears the upvote of a comment.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters:
      - `commentID`
      - general parameters
@@ -395,11 +392,41 @@
 - `https://[region].yikyakapi.net/api/downvoteComment`
   - Purpose: downvotes or clears the downvote of a comment.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters:
      - `commentID`
      - general parameters
   - Response: ?
+
+###Registration
+
+- `https://[region].yikyakapi.net/api/downvoteComment`
+  - Purpose:
+  - Type: `GET`
+  - Parameters:
+     - general parameters
+     - `amplitudeID`: similar to `userID` but not the same
+  - Response: `1` if successful
+
+- `https://[region].yikyakapi.net/api/startVerification`
+  - Purpose: begin new user verification
+  - Type: `POST`
+  - Parameters:
+     - `country`: ie `USA`
+     - `number`: the phone number formatted like `(XXX) XXX-XXXX`
+     - `prefix`: the country code
+     - `type`: `sms` attow
+  - Response:
+      - `token`: a token, not sure what for
+
+- `https://[region].yikyakapi.net/api/verify`
+  - Purpose: conclude new user verification
+  - Type: `POST`
+  - Parameters:
+     - `code`: the 4 digit code that was sent via SMS
+     - `token`: the token returned from `/api/startVerification`
+     - `userID`
+  - Response:
+      - `success`: true/false
 
 ###Misc
 
