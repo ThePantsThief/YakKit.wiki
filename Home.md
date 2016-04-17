@@ -34,10 +34,12 @@
 - [Endpoints](https://github.com/ThePantsThief/YakKit/wiki#endpoints)
   - [Getting yak feeds](https://github.com/ThePantsThief/YakKit/wiki#getting-yak-feeds)
   - [Getting comments](https://github.com/ThePantsThief/YakKit/wiki#getting-comments)
+  - [Getting information about a yak](https://github.com/ThePantsThief/YakKit/wiki#getting-information-about-a-yak)
   - [Getting user data](https://github.com/ThePantsThief/YakKit/wiki#getting-user-data)
   - [Posting](https://github.com/ThePantsThief/YakKit/wiki#posting)
   - [Commenting](https://github.com/ThePantsThief/YakKit/wiki#commenting)
   - [Voting](https://github.com/ThePantsThief/YakKit/wiki#voting)
+  - [Registration](https://github.com/ThePantsThief/YakKit/wiki#registration)
   - [Misc](https://github.com/ThePantsThief/YakKit/wiki#misc)
 
 ---
