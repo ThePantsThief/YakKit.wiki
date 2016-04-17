@@ -50,6 +50,8 @@
   - Known regions:
     - `us-east-api`
     - `us-central-api`
+- `signedup.yikyakapi.net/upload`: used to upload photos.
+- `www.yikyak.com/api/auth/initPairing`: used to get a token for the web client
 
 #**Common parameters**
 - `latitude`: the latitude of a coordinate
@@ -198,7 +200,7 @@
 ###Getting comments
 
 - `https://[region].yikyakapi.net/api/getComments`
-  - Purpose: get yaks the user has recently commented on.
+  - Purpose: get comments for a given yak.
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters:
@@ -211,7 +213,7 @@
 ###Getting user data
 
 - `https://[region].yikyakapi.net/v1/user/[userID]`
-  - Purpose: get yaks the user has recently commented on.
+  - Purpose: gets information about the current user.
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters: general parameters
@@ -231,7 +233,7 @@
          - `forceVerification`: true/false
 
 - `https://[region].yikyakapi.net/v1/user/[userID]/nicknamepolicy`
-  - Purpose: get yaks the user has recently commented on.
+  - Purpose: gets the valid handle policy.
   - Type: `GET`
   - Headers: `Cookie`
   - Parameters: general parameters
