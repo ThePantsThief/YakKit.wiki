@@ -187,6 +187,8 @@
   - Headers: `Cookie`
   - Parameters:
      - `peekID`
+     - `herdID`: usually the same as `peekID`
+     - *`hot`: optional, true/false
      - general parameters
   - Response:
      - `messages`: an array of `Yak` objects
