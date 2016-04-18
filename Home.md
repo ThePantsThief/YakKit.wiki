@@ -152,7 +152,7 @@
 
 ###Getting yak feeds
 
-- `https://[region].yikyakapi.net/api/getMessages`
+- `https://[region].yikyakapi.net/api/getMessages2`
   - Purpose: fetches the locations for the "peek" tab, the yak feed, and other misc info.
   - Type: `GET`
   - Parameters: general parameters
