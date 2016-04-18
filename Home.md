@@ -155,7 +155,6 @@
 - `https://[region].yikyakapi.net/api/getMessages`
   - Purpose: fetches the locations for the "peek" tab, the yak feed, and other misc info.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
      - `bcEligible`: `1` or `0`
@@ -175,7 +174,6 @@
 - `https://[region].yikyakapi.net/api/hot`
   - Purpose: fetches the yak feed.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
      - `messages`: an array of `Yak` objects, sorted by "hot"
@@ -184,7 +182,6 @@
 - `https://[region].yikyakapi.net/api/getPeekMessages`
   - Purpose: fetches the feed for a peeked area.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters:
      - `peekID`
      - `herdID`: usually the same as `peekID`
@@ -196,7 +193,6 @@
 - `https://[region].yikyakapi.net/api/getAreaTops`
   - Purpose: fetches the top yaks in the given area.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
      - `messages`: an array of `Yak` objects
@@ -206,7 +202,6 @@
 - `https://[region].yikyakapi.net/api/getComments`
   - Purpose: get comments for a given yak.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters:
      - `messageID`
      - general parameters
@@ -219,7 +214,6 @@
 - `https://[region].yikyakapi.net/api/getMessage`
   - Purpose: gets information about a yak given its identifier, useful for viewing the yak of a notification.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters:
       - general parameters
       - `messageID`
@@ -233,7 +227,6 @@
 - `https://[region].yikyakapi.net/v1/user/[userID]`
   - Purpose: gets information about the current user.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
      - `user`
@@ -253,7 +246,6 @@
 - `https://[region].yikyakapi.net/v1/user/[userID]/nicknamepolicy`
   - Purpose: gets the valid handle policy.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
      - `policy`
@@ -266,7 +258,6 @@
 - `https://[region].yikyakapi.net/v1/user/[userID]/nickname/[handle]`
   - Purpose: checks whether a handle is available.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
      - `code`: `0` if available, `2` if not available
@@ -274,7 +265,6 @@
 - `https://notify.yikyakapi.net/api/getAllForUser/[userID]`
   - Purpose: retrieves the notifications for the given user.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
      - `data`: an array of `Notification` objects
@@ -284,7 +274,6 @@
 - `https://[region].yikyakapi.net/api/getMyRecentYaks`
   - Purpose: get the user's recent yaks.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
      - `messages`: an array of `Yak` objects
@@ -292,7 +281,6 @@
 - `https://[region].yikyakapi.net/api/getMyTops`
   - Purpose: get the user's top yaks.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
      - `messages`: an array of `Yak` objects
@@ -300,7 +288,6 @@
 - `https://[region].yikyakapi.net/api/getMyRecentReplies`
   - Purpose: get yaks the user has recently commented on.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
      - `messages`: an array of `Yak` objects
@@ -312,7 +299,6 @@
 - `https://[region].yikyakapi.net/api/sendMessage`
   - Purpose: posts a yak.
   - Type: `POST`
-  - Headers: `Cookie`
   - Parameters:
     - general parameters
   - URL Encoded parameters:
@@ -325,9 +311,8 @@
   - Response: `1` or `0`
 
 - `https://[region].yikyakapi.net/api/deleteMessage`
-  - Purpose: posts a yak.
+  - Purpose: deletes a yak.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters:
     - `messageID`
     - general parameters
@@ -337,7 +322,6 @@
   - Purpose: gets the URL to upload a photo.
   - Notes: to upload a photo, **PUT** the uncompressed image data to the returned URL.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters:
       - `s3_object_name`: probably just a random UUID
   - Response: the desired URL itself, raw text
@@ -347,7 +331,6 @@
 - `https://[region].yikyakapi.net/api/postComment`
   - Purpose: posts a yak.
   - Type: `POST`
-  - Headers: `Cookie`
   - Parameters:
      - general parameters
   - URL Encoded parameters:
@@ -361,7 +344,6 @@
 - `https://[region].yikyakapi.net/api/deleteComment`
   - Purpose: posts a yak.
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters:
      - `commentID`
      - general parameters
@@ -437,7 +419,6 @@
 - `https://www.yikyak.com/api/auth/initPairing`
   - Purpose: get a code to authenticate for yik yak web.
   - Type: `POST`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - Response:
       - `pin`: the code
@@ -446,21 +427,18 @@
 - `https://[region].yikyakapi.net/api/logEvent`
   - Purpose: probably used internally to log events like "application opened" etc.
   - Type: `POST`
-  - Headers: `Cookie`
   - Parameters: `eventType`, `userID`
   - Response: `1` or `0`
 
 - `https://content.yikyakapi.net/refreshers/locate`
   - Purpose: unknown
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters: `latitude`, `longitude` 
   - Response: `{}`
 
 - `https://notify.yikyakapi.net/api/updateBatch`
   - Purpose: unknown, possibly to batch mark notifications as read
   - Type: `POST`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - URL Encoded parameters:
      - `notificationIDs[]`
@@ -474,7 +452,6 @@
 - `https://notify.yikyakapi.net/api/updateStatus`
   - Purpose: mark a notification as read or unread.
   - Type: `POST`
-  - Headers: `Cookie`
   - Parameters: general parameters
   - URL Encoded parameters:
      - `notificationID`
@@ -489,7 +466,6 @@
 - `https://[region].yikyakapi.net/api/contactUs`
   - Purpose: used to send feedback or ask for help
   - Type: `POST`
-  - Headers: `Cookie`
     - Parameters: general parameters
   - URL Encoded parameters:
      - `category`: the category chosen from the app.
@@ -503,7 +479,6 @@
   - Purpose: retrieves configuration settings for the app.
   - Note: returns `304` if nothing is new
   - Type: `GET`
-  - Headers: `Cookie`
   - Parameters: (all self explanatory)
      - `lat`
      - `lng`
