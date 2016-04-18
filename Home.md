@@ -301,7 +301,7 @@
   - Type: `POST`
   - Parameters:
     - general parameters
-  - URL Encoded parameters:
+  - URL encoded parameters:
     - `hidePin`: `1` or `0`, `1` attow
     - `lat`
     - `long`
@@ -316,7 +316,7 @@
   - Parameters:
     - `messageID`
     - general parameters
-  - Response: ?
+  - Response: `1` or `0`
 
 - `https://signedup.yikyakapi.net/upload`
   - Purpose: gets the URL to upload a photo.
@@ -331,9 +331,8 @@
 - `https://[region].yikyakapi.net/api/postComment`
   - Purpose: posts a yak.
   - Type: `POST`
-  - Parameters:
-     - general parameters
-  - URL Encoded parameters:
+  - Parameters: general parameters
+  - URL encoded parameters:
      - `comment`: the body of the comment to post
      - `herdID`: `0` attow
      - `messageID`: the `messageID` of the yak to comment on
@@ -347,7 +346,7 @@
   - Parameters:
      - `commentID`
      - general parameters
-  - Response: ?
+  - Response: `1` or `0`
 
 ###Voting
 
@@ -357,7 +356,7 @@
   - Parameters:
      - `messageID`
      - general parameters
-  - Response: ?
+  - Response: `1` or `0`
 
 - `https://[region].yikyakapi.net/api/downvoteMessage`
   - Purpose: downvotes or clears the downvote of a yak.
@@ -365,7 +364,7 @@
   - Parameters:
      - `messageID`
      - general parameters
-  - Response: ?
+  - Response: `1` or `0`
 
 - `https://[region].yikyakapi.net/api/likeComment`
   - Purpose: upvotes or clears the upvote of a comment.
@@ -373,7 +372,7 @@
   - Parameters:
      - `commentID`
      - general parameters
-  - Response: ?
+  - Response: `1` or `0`
   
 - `https://[region].yikyakapi.net/api/downvoteComment`
   - Purpose: downvotes or clears the downvote of a comment.
@@ -381,7 +380,7 @@
   - Parameters:
      - `commentID`
      - general parameters
-  - Response: ?
+  - Response:  `1` or `0`
 
 ###Registration
 
@@ -389,9 +388,9 @@
   - Purpose:
   - Type: `GET`
   - Parameters:
-     - general parameters
      - `amplitudeID`: similar to `userID` but not the same
-  - Response: `1` if successful
+     - general parameters
+  - Response: `1` or `0`
 
 - `https://[region].yikyakapi.net/api/startVerification`
   - Purpose: begin new user verification
@@ -427,7 +426,10 @@
 - `https://[region].yikyakapi.net/api/logEvent`
   - Purpose: probably used internally to log events like "application opened" etc.
   - Type: `POST`
-  - Parameters: `eventType`, `userID`
+  - Parameters: general params
+  - URL encoded parameters:
+      - `eventType`
+      - `userID`
   - Response: `1` or `0`
 
 - `https://content.yikyakapi.net/refreshers/locate`
@@ -440,7 +442,7 @@
   - Purpose: unknown, possibly to batch mark notifications as read
   - Type: `POST`
   - Parameters: general parameters
-  - URL Encoded parameters:
+  - URL encoded parameters:
      - `notificationIDs[]`
      - `status`: `read` or `unread`
      - `userID`
@@ -453,7 +455,7 @@
   - Purpose: mark a notification as read or unread.
   - Type: `POST`
   - Parameters: general parameters
-  - URL Encoded parameters:
+  - URL encoded parameters:
      - `notificationID`
      - `parentID`: same as userID? unknown
      - `status`: `read` or `unread`
@@ -467,7 +469,7 @@
   - Purpose: used to send feedback or ask for help
   - Type: `POST`
     - Parameters: general parameters
-  - URL Encoded parameters:
+  - URL encoded parameters:
      - `category`: the category chosen from the app.
      - `email`: the input email address
      - `logs`: a UUID, not sure what of
