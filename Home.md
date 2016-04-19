@@ -121,7 +121,7 @@
 - *`replyId`: `null` or an identifier
 - `status`: `read` or `unread`
 - `subject`: *Someone replied to your yak* or *X people have voted on your yak/reply* or *New Herd*
-- `thingID`
+- `thingID`: the identifier of the yak (or user) related to the notification
 - `thingType`: `comment` or `yak` or `info`
 - `updated`: self explanatory
 - `userID`: unsure if this is your own I'd or not, because they're all the same. Might be the ID of OP
