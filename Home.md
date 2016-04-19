@@ -117,7 +117,7 @@
 - *`key`: `userID_thingID_comment` for reply, `thingID_vote` for vote, `thingID_handle_reset_` for `handleRemoved` reason
 - *`navigationUrl`: ie `yikyak://peek/numbers` or `yikyak://handle/create`
 - `priority`: `normal`, other values unknown
-- *`reason`: `comment` or `vote` or `handleRemoved`
+- *`reason`: `comment` or `vote` or `handleRemoved` or `fictional`
 - *`replyId`: `null` or an identifier
 - `status`: `read` or `unread`
 - `subject`: *Someone replied to your yak* or *X people have voted on your yak/reply* or *New Herd*
