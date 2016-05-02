@@ -90,6 +90,7 @@
 - `time`: probably the creation date, as a string
 - `type`: `0` (no media), `6` (has media)
 - *`url`: the media URL
+- `nickname`: the username of the poster
 
 ###Comment
 - `backID`: the identifier of the background color of the comment. `000` = OP
@@ -104,6 +105,7 @@
 - `posterID`: short alpha-numeric string
 - *`textStyle`: `"OP"`
 - `time`: the comment's created date as a string
+- `nickname`: the username of the poster
 
 ###Notification
 
