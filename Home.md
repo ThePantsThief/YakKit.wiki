@@ -2,7 +2,7 @@
 - I did a lot of copy-pasting here, so if something looks incorrect or doesn't work, shoot me a message and I'll look into it and correct it
 - The API interprets dates from strings in the format `2015-01-01T00:00:00.000Z` for notifications, and `2015-01-01 00:00:00` for everything else (as opposed to UTC epoch time or something) unless otherwise specified
 - An * indicates a `nullable` or optional value of a model object.
-- The iOS `User-Agent` is `Yik Yak/3.3.1 (iPhone; iOS 9.X.X; Scale/X.00)` where the `Scale` is either 2 or 3, and the version is your iOS version.
+- The iOS `User-Agent` is `Yik Yak/3.6 (iPhone; iOS X.X.X; Scale/X.00)` where the `Scale` is either 2 or 3, and the version is your iOS version. The app appears to use the exact version shown in the App Store in the user agent.
 - attow stands for "at the time of writing"
 - Every request takes the `User-Agent` and `Cookie` HTTP headers.
 - I will refer to the following request parameters as "`general parameters`" since they're used so often
