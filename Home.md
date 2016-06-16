@@ -158,7 +158,7 @@
 - `https://[region].yikyakapi.net/api/getMessages2`
   - Purpose: fetches the locations for the "peek" tab, the yak feed, and other misc info.
   - Type: `GET`
-  - Parameters: general parameters
+  - Query: general parameters
   - Response:
      - `bcEligible`: `1` or `0`
      - `bcEnabled`: `1` or `0`
@@ -177,7 +177,7 @@
 - `https://[region].yikyakapi.net/api/hot`
   - Purpose: fetches the yak feed.
   - Type: `GET`
-  - Parameters: general parameters
+  - Query: general parameters
   - Response:
      - `messages`: an array of `Yak` objects, sorted by "hot"
      - `canDM`: `1` or `0`
@@ -185,7 +185,7 @@
 - `https://[region].yikyakapi.net/api/getPeekMessages`
   - Purpose: fetches the feed for a peeked area.
   - Type: `GET`
-  - Parameters:
+  - Query:
      - `peekID`
      - `herdID`: usually the same as `peekID`
      - *`hot`: optional, true/false
@@ -196,7 +196,7 @@
 - `https://[region].yikyakapi.net/api/getAreaTops`
   - Purpose: fetches the top yaks in the given area.
   - Type: `GET`
-  - Parameters: general parameters
+  - Query: general parameters
   - Response:
      - `messages`: an array of `Yak` objects
 
@@ -205,7 +205,7 @@
 - `https://[region].yikyakapi.net/api/getComments`
   - Purpose: get comments for a given yak.
   - Type: `GET`
-  - Parameters:
+  - Query:
      - `messageID`
      - general parameters
   - Response:
@@ -217,7 +217,7 @@
 - `https://[region].yikyakapi.net/api/getMessage`
   - Purpose: gets information about a yak given its identifier, useful for viewing the yak of a notification.
   - Type: `GET`
-  - Parameters:
+  - Query:
       - general parameters
       - `messageID`
       - `notificationType`: `vote` or `comment`
@@ -230,7 +230,7 @@
 - `https://[region].yikyakapi.net/v1/user/[userID]`
   - Purpose: gets information about the current user.
   - Type: `GET`
-  - Parameters: general parameters
+  - Query: general parameters
   - Response:
      - `user`
          - `yakarma`
@@ -249,7 +249,7 @@
 - `https://[region].yikyakapi.net/v1/user/[userID]/nicknamepolicy`
   - Purpose: gets the valid handle policy.
   - Type: `GET`
-  - Parameters: general parameters
+  - Query: general parameters
   - Response:
      - `policy`
          - `minDigits`: `0` attow
@@ -261,14 +261,14 @@
 - `https://[region].yikyakapi.net/v1/user/[userID]/nickname/[handle]`
   - Purpose: checks whether a handle is available.
   - Type: `GET`
-  - Parameters: general parameters
+  - Query: general parameters
   - Response:
      - `code`: `0` if available, `2` if not available
 
 - `https://notify.yikyakapi.net/api/getAllForUser/[userID]`
   - Purpose: retrieves the notifications for the given user.
   - Type: `GET`
-  - Parameters: general parameters
+  - Query: general parameters
   - Response:
      - `data`: an array of `Notification` objects
      - `error`: `{}`
@@ -277,30 +277,33 @@
 - `https://[region].yikyakapi.net/api/getMyRecentYaks`
   - Purpose: get the user's recent yaks.
   - Type: `GET`
-  - Parameters: general parameters
+  - Query: general parameters
   - Response:
      - `messages`: an array of `Yak` objects
 
 - `https://[region].yikyakapi.net/api/getMyTops`
   - Purpose: get the user's top yaks.
   - Type: `GET`
-  - Parameters: general parameters
+  - Query: general parameters
   - Response:
      - `messages`: an array of `Yak` objects
 
 - `https://[region].yikyakapi.net/api/getMyRecentReplies`
   - Purpose: get yaks the user has recently commented on.
   - Type: `GET`
-  - Parameters: general parameters
+  - Query: general parameters
   - Response:
      - `messages`: an array of `Yak` objects
+  - Body parameters:
+     - `userID`: your Yik Yak-given user identifier
+     - `nonce`: the nonce given to you by LayerKit from the `requestAuthenticationNonceWithCompletion:` method
 
 ###Authenticating for chat
 
 - `https://[region].yikyakapi.net/v1/layer/authenticate`
   - Purpose: Get the JWT ("identity token" as referred to by Layer) used to authenticate a user with [LayerKit](https://github.com/layerhq/releases-ios).
   - Type: `GET`
-  - Parameters: general parameters
+  - Query: general parameters
   - Response: `identity_token`
 
 ###Posting
@@ -308,9 +311,9 @@
 - `https://[region].yikyakapi.net/api/sendMessage`
   - Purpose: posts a yak.
   - Type: `POST`
-  - Parameters:
+  - Query:
      - general parameters
-  - URL encoded parameters:
+  - Body parameters:
      - `hidePin`: `1` or `0`, `1` attow
      - `lat`
      - `long`
@@ -322,7 +325,7 @@
 - `https://[region].yikyakapi.net/api/deleteMessage`
   - Purpose: deletes a yak.
   - Type: `GET`
-  - Parameters:
+  - Query:
     - `messageID`
     - general parameters
   - Response: `1` or `0`
@@ -331,7 +334,7 @@
   - Purpose: gets the URL to upload a photo.
   - Notes: to upload a photo, **PUT** the uncompressed image data to the returned URL.
   - Type: `GET`
-  - Parameters:
+  - Query:
       - `s3_object_name`: probably just a random UUID
   - Response: the desired URL itself, raw text
 
@@ -340,8 +343,8 @@
 - `https://[region].yikyakapi.net/api/postComment`
   - Purpose: posts a yak.
   - Type: `POST`
-  - Parameters: general parameters
-  - URL encoded parameters:
+  - Query: general parameters
+  - Body parameters:
      - `comment`: the body of the comment to post
      - `herdID`: `0` attow
      - `messageID`: the `messageID` of the yak to comment on
@@ -352,7 +355,7 @@
 - `https://[region].yikyakapi.net/api/deleteComment`
   - Purpose: posts a yak.
   - Type: `GET`
-  - Parameters:
+  - Query:
      - `commentID`
      - general parameters
   - Response: `1` or `0`
@@ -362,7 +365,7 @@
 - `https://[region].yikyakapi.net/api/likeMessage`
   - Purpose: upvotes or clears the upvote of a yak.
   - Type: `GET`
-  - Parameters:
+  - Query:
      - `messageID`
      - general parameters
   - Response: `1` or `0`
@@ -370,7 +373,7 @@
 - `https://[region].yikyakapi.net/api/downvoteMessage`
   - Purpose: downvotes or clears the downvote of a yak.
   - Type: `GET`
-  - Parameters:
+  - Query:
      - `messageID`
      - general parameters
   - Response: `1` or `0`
@@ -378,7 +381,7 @@
 - `https://[region].yikyakapi.net/api/likeComment`
   - Purpose: upvotes or clears the upvote of a comment.
   - Type: `GET`
-  - Parameters:
+  - Query:
      - `commentID`
      - general parameters
   - Response: `1` or `0`
@@ -386,7 +389,7 @@
 - `https://[region].yikyakapi.net/api/downvoteComment`
   - Purpose: downvotes or clears the downvote of a comment.
   - Type: `GET`
-  - Parameters:
+  - Query:
      - `commentID`
      - general parameters
   - Response:  `1` or `0`
@@ -396,7 +399,7 @@
 - `https://[region].yikyakapi.net/api/registerUser`
   - Purpose:
   - Type: `GET`
-  - Parameters:
+  - Query:
      - `amplitudeID`: similar to `userID` but not the same
      - general parameters
   - Response: `1` or `0`
@@ -404,7 +407,7 @@
 - `https://[region].yikyakapi.net/api/startVerification`
   - Purpose: begin new user verification
   - Type: `POST`
-  - Parameters:
+  - Query:
      - `country`: ie `USA`
      - `number`: the phone number formatted like `(XXX) XXX-XXXX`
      - `prefix`: the country code
@@ -415,7 +418,7 @@
 - `https://[region].yikyakapi.net/api/verify`
   - Purpose: conclude new user verification
   - Type: `POST`
-  - Parameters:
+  - Query:
      - `code`: the 4 digit code that was sent via SMS
      - `token`: the token returned from `/api/startVerification`
      - `userID`
@@ -427,7 +430,7 @@
 - `https://www.yikyak.com/api/auth/initPairing`
   - Purpose: get a code to authenticate for yik yak web.
   - Type: `POST`
-  - Parameters: general parameters
+  - Query: general parameters
   - Response:
       - `pin`: the code
       - `ttl`: 60 attow, certainly the lifetime of the code in seconds
@@ -435,8 +438,8 @@
 - `https://[region].yikyakapi.net/api/logEvent`
   - Purpose: probably used internally to log events like "application opened" etc.
   - Type: `POST`
-  - Parameters: general params
-  - URL encoded parameters:
+  - Query: general params
+  - Body parameters:
       - `eventType`
       - `userID`
   - Response: `1` or `0`
@@ -444,14 +447,14 @@
 - `https://content.yikyakapi.net/refreshers/locate`
   - Purpose: unknown
   - Type: `GET`
-  - Parameters: `latitude`, `longitude` 
+  - Query: `latitude`, `longitude` 
   - Response: `{}`
 
 - `https://notify.yikyakapi.net/api/updateBatch`
   - Purpose: unknown, possibly to batch mark notifications as read
   - Type: `POST`
-  - Parameters: general parameters
-  - URL encoded parameters:
+  - Query: general parameters
+  - Body parameters:
      - `notificationIDs[]`
      - `status`: `read` or `unread`
      - `userID`
@@ -463,8 +466,8 @@
 - `https://notify.yikyakapi.net/api/updateStatus`
   - Purpose: mark a notification as read or unread.
   - Type: `POST`
-  - Parameters: general parameters
-  - URL encoded parameters:
+  - Query: general parameters
+  - Body parameters:
      - `notificationID`
      - `parentID`: same as userID? unknown
      - `status`: `read` or `unread`
@@ -477,8 +480,8 @@
 - `https://[region].yikyakapi.net/api/contactUs`
   - Purpose: used to send feedback or ask for help
   - Type: `POST`
-    - Parameters: general parameters
-  - URL encoded parameters:
+    - Query: general parameters
+  - Body parameters:
      - `category`: the category chosen from the app.
      - `email`: the input email address
      - `logs`: a UUID, not sure what of
@@ -490,7 +493,7 @@
   - Purpose: retrieves configuration settings for the app.
   - Note: returns `304` if nothing is new
   - Type: `GET`
-  - Parameters: (all self explanatory)
+  - Query: (all self explanatory)
      - `lat`
      - `lng`
      - `yakkerID`
