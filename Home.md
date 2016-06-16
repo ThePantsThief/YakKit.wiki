@@ -294,7 +294,13 @@
   - Response:
      - `messages`: an array of `Yak` objects
 
+###Authenticating for chat
 
+- `https://[region].yikyakapi.net/v1/layer/authenticate`
+  - Purpose: Get the JWT ("identity token" as referred to by Layer) used to authenticate a user with [LayerKit](https://github.com/layerhq/releases-ios).
+  - Type: `GET`
+  - Parameters: general parameters
+  - Response: `identity_token`
 
 ###Posting
 
@@ -302,14 +308,14 @@
   - Purpose: posts a yak.
   - Type: `POST`
   - Parameters:
-    - general parameters
+     - general parameters
   - URL encoded parameters:
-    - `hidePin`: `1` or `0`, `1` attow
-    - `lat`
-    - `long`
-    - `message`: the yak's title
-    - `useNickname`: `1` or `0`
-    - `userID`
+     - `hidePin`: `1` or `0`, `1` attow
+     - `lat`
+     - `long`
+     - `message`: the yak's title
+     - `useNickname`: `1` or `0`
+     - `userID`
   - Response: `1` or `0`
 
 - `https://[region].yikyakapi.net/api/deleteMessage`
