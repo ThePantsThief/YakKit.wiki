@@ -36,6 +36,7 @@
   - [Getting comments](https://github.com/ThePantsThief/YakKit/wiki#getting-comments)
   - [Getting information about a yak](https://github.com/ThePantsThief/YakKit/wiki#getting-information-about-a-yak)
   - [Getting user data](https://github.com/ThePantsThief/YakKit/wiki#getting-user-data)
+  - [Authenticating for chat](https://github.com/ThePantsThief/YakKit/wiki#authenticating-for-chat)
   - [Posting](https://github.com/ThePantsThief/YakKit/wiki#posting)
   - [Commenting](https://github.com/ThePantsThief/YakKit/wiki#commenting)
   - [Voting](https://github.com/ThePantsThief/YakKit/wiki#voting)
