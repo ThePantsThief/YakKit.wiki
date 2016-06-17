@@ -1,11 +1,13 @@
 ##Notes
-- I did a lot of copy-pasting here, so if something looks incorrect or doesn't work, shoot me a message and I'll look into it and correct it
-- The API interprets dates from strings in the format `2015-01-01T00:00:00.000Z` for notifications, and `2015-01-01 00:00:00` for everything else (as opposed to UTC epoch time or something) unless otherwise specified
-- An * indicates a `nullable` or optional value of a model object.
-- The iOS `User-Agent` is `Yik Yak/3.6 (iPhone; iOS X.X.X; Scale/X.00)` where the `Scale` is either 2 or 3, and the version is your iOS version. The app appears to use the exact version shown in the App Store in the user agent.
+I did a lot of copy-pasting here, so if something looks incorrect or doesn't work, shoot me a message and I'll look into it and correct it
+
+- ***Query*** refers to the parameters sent within the URL itself; ***body parameters*** refer to the HTTP body itself and are sent as a URL encoded string unless otherwise specified.
+- The API interprets dates from strings in the format **`2015-01-01T00:00:00.000Z`** for notifications, and **`2015-01-01 00:00:00`** for everything else (as opposed to UTC epoch time or something) unless otherwise specified
+- An **asterisk (*)** indicates a **`nullable`** or optional value of a model object.
+- The iOS `User-Agent` is **`Yik Yak/3.6 (iPhone; iOS X.X.X; Scale/X.00)`** where the `Scale` is either 2 or 3, and the version is your iOS version. The app appears to use the exact version shown in the App Store in the user agent.
 - attow stands for "at the time of writing"
 - Every request takes the `User-Agent` and `Cookie` HTTP headers.
-- I will refer to the following request parameters as "`general parameters`" since they're used so often
+- I will refer to the following request parameters as ***"general parameters"*** since they're used so often. 
     - `userID`
     - `lat`
     - `long`
@@ -18,13 +20,14 @@
     - `floorLevel`
     - `speed`
     - `course`
-    - `salt`
-    - `hash`
+    - `salt` (see [Request Signing](https://github.com/ThePantsThief/YakKit/wiki#request-signing))
+    - `hash` (see [Request Signing](https://github.com/ThePantsThief/YakKit/wiki#request-signing))
 
 #**Table of Contents**
 
 - [Base URLs](https://github.com/ThePantsThief/YakKit/wiki#base-urls)
 - [Common parameters](https://github.com/ThePantsThief/YakKit/wiki#common-parameters)
+- [Request Signing](https://github.com/ThePantsThief/YakKit/wiki#request-signing)
 - [Data Model](https://github.com/ThePantsThief/YakKit/wiki#data-model)
   - [Yak](https://github.com/ThePantsThief/YakKit/wiki#yak)
   - [Comment](https://github.com/ThePantsThief/YakKit/wiki#comment)
@@ -60,6 +63,22 @@
 - `latitude`: the latitude of a coordinate
 - `longitude`: the longitude of a coordinate
 - `userID`: an alpha-numeric string in the form `XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX`
+
+#**Request signing**
+Requests are made with all of the general parameters, two of which are computed at the time of the request: **`salt`** and **`hash`**. The **`salt`** is just a [**UNIX timestamp**](http://unixtimestamp.com/) which is the number of seconds since January 1st, 1970. (10 digits, be careful, as using milliseconds will make some requests return with `500`). The `hash` is computed from the URL for a given request (with all associated query parameters appended, minus `salt` and `hash` of course). Take that URL and throw out the host and scheme so that you're left with the endpoint and parameters, make sure to include the leading `/`. So if you have `https://us-east-api.yikyakapi.net/api/someEndpoint?foo=123&bar=abc`, the **hash input** would be **`/api/someEndpoint?foo=123&bar=abc`**
+
+Take the **HMAC-SHA1** of what's left and convert it to a **base 64 encoded string**, and you have your `hash`. *Be sure to URL encode it before you add it to your query.*
+
+Pseudocode:
+
+```
+url  = "https://us-east-api.yikyakapi.net/api/someEndpoint?foo=123&bar=abc"
+salt = timestampString() // ie "1466195120"
+hashInput = url.endpointAndParams() // ie "/api/someEndpoint?foo=123&bar=abc"
+hashData  = hmacsha1(hashInput).base64EncodedString()
+hash = hashData.URLEncodedString()
+url += "&salt=" + salt " "&hash=" + hash
+```
 
 #**Data model**
 
@@ -294,9 +313,6 @@
   - Query: general parameters
   - Response:
      - `messages`: an array of `Yak` objects
-  - Body parameters:
-     - `userID`: your Yik Yak-given user identifier
-     - `nonce`: the nonce given to you by LayerKit from the `requestAuthenticationNonceWithCompletion:` method
 
 ###Authenticating for chat
 
@@ -305,6 +321,9 @@
   - Type: `GET`
   - Query: general parameters
   - Response: `identity_token`
+  - Body parameters (**JSON instead of URL encoded string**):
+     - `userID`: your Yik Yak-given user identifier
+     - `nonce`: the nonce given to you by LayerKit from the `requestAuthenticationNonceWithCompletion:` method
 
 ###Posting
 
