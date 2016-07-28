@@ -56,6 +56,11 @@ I did a lot of copy-pasting here, so if something looks incorrect or doesn't wor
   - Known regions:
     - `us-east-api`
     - `us-central-api`
+    - `us-southeast-api`
+    - `us-west-api`
+    - `asia-api`
+    - `europe-api`
+  - See [getting region base URLs](https://github.com/ThePantsThief/YakKit/wiki/getting-region-base-urls)
 - `signedup.yikyakapi.net/upload`: used to upload photos.
 - `www.yikyak.com/api/auth/initPairing`: used to get a token for the web client
 
@@ -171,6 +176,22 @@ url += "&salt=" + salt " "&hash=" + hash
 ---
 
 #**Endpoints**
+
+###Getting region ase URLs
+
+- `https://d3436qb9f9xu23.cloudfront.net/yikyakurl.json`
+  - Purpose: fetches a list of base URLs per region.
+  - Type: `GET`
+  - Query: none
+  - Response:
+     - `configuration`
+         - `default_endpoint`: `https://foo-api.yikyakapi.net/`
+         - `endpoints`: an array of endpoint objects described below
+             - `max_longitude`: number
+             - `min_longitude`: number
+             - `max_latitude`: number
+             - `min_latitude`: number
+             - `url`: `https://foo-api.yikyakapi.net/`
 
 ###Getting yak feeds
 
@@ -443,6 +464,70 @@ url += "&salt=" + salt " "&hash=" + hash
      - `userID`
   - Response:
       - `success`: true/false
+
+###Profiles
+
+- `https://omega.yikyakapi.net/v1/layer/profile/[personaID]`
+  - Purpose: gets the Layer identifier of a user given their "persona" identifier.
+  - Type: `GET`
+  - Query: general parameters
+  - Response:
+     - `layerID`
+     - `personaID`
+
+- `https://omega.yikyakapi.net/v1/user/profile/[personaID]`
+  - Purpose: gets the profile information for a given user.
+  - Type: `GET`
+  - Query: general parameters
+  - Response:
+     - `personaID`
+     - `bioSet`: `true` or `false`, whether the user has a bio
+     - `bio`: bio string or `null`
+     - `yakarma`: number
+     - `nickname`: yik yak handle
+     - `externalProfilesSet`: `true` or `false`
+     - `photoSet`: `true` or `false`, whether the user has an avatar
+     - `externalProfiles`: array of profile data or `null`
+         - `account`: username/handle
+         - `key`: social network name, eg Snapchat
+         - `url`: social media URL
+         - `network`: `1`
+
+- `https://omega.yikyakapi.net/v1/user/photo/[personaID]/0`
+  - Purpose: gets the profile image data for a given user.
+  - Type: `GET`
+  - Query:
+     - `size`: the width in pixels for the returned image
+  - Response: the image data
+
+- `https://omega.yikyakapi.net/v1/user/photo/[personaID]`
+  - Purpose: upload your avatar.
+  - Type: `POST`
+  - Query: general parameters
+  - HTTP body: the image data (`image/png`)
+  - Response: none, code 200
+
+
+- `https://omega.yikyakapi.net/v1/user/profile/bio/[userID]`
+  - Purpose: update your profile bio.
+  - Type: `POST`
+  - Query: general parameters
+  - Body parameters:
+     - `yakarma`: number, yakarma increase value
+     - `bio`: string, the new bio text
+  - Response: none, code 200
+
+- `https://omega.yikyakapi.net/v1/user/profile/external/[userID]`
+  - Purpose: update your profile social media.
+  - Type: `POST`
+  - Query: general parameters
+  - Body parameters:
+     - `yakarma`: number, yakarma increase value
+     - `externalProfiles`: array of data like so
+         - `key`: social media name, eg `Snapchat`
+         - `network`: `1`
+         - `account`: the social media account username
+  - Response: none, code 200
 
 ###Misc
 
