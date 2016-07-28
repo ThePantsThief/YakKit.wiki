@@ -44,6 +44,7 @@ I did a lot of copy-pasting here, so if something looks incorrect or doesn't wor
   - [Commenting](https://github.com/ThePantsThief/YakKit/wiki#commenting)
   - [Voting](https://github.com/ThePantsThief/YakKit/wiki#voting)
   - [Registration](https://github.com/ThePantsThief/YakKit/wiki#registration)
+  - [Profiles](https://github.com/ThePantsThief/YakKit/wiki#profiles)
   - [Misc](https://github.com/ThePantsThief/YakKit/wiki#misc)
 
 ---
